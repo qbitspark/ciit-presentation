@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CITT Innovation Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            overflow: hidden;
+        }
+
+        .presentation-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .slide {
+            width: 90%;
+            max-width: 1200px;
+            height: 85vh;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 60px;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        .slide h1 {
+            font-size: 3.5em;
+            margin-bottom: 30px;
+            text-align: center;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .slide h2 {
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            color: #ffd700;
+            text-align: center;
+        }
+
+        .slide h3 {
+            font-size: 2em;
+            margin-bottom: 25px;
+            color: #87ceeb;
+        }
+
+        .slide p, .slide li {
+            font-size: 1.3em;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .slide ul {
+            padding-left: 30px;
+        }
+
+        .slide li {
+            margin-bottom: 15px;
+        }
+
+        .highlight {
+            background: rgba(255, 215, 0, 0.3);
+            padding: 5px 10px;
+            border-radius: 5px;
+            color: #ffd700;
+            font-weight: bold;
+        }
+
+        .tech-stack {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .tech-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            padding: 12px 25px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .slide-counter {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 20px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .revenue-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .revenue-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .impact-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(135, 206, 235, 0.3);
+        }
+
+        .stat-number {
+            font-size: 3em;
+            color: #ffd700;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+<div class="presentation-container">
+    <!-- Slide 1: Title -->
+    <div class="slide active">
+        <h1>CITT Innovation Management System</h1>
+        <div style="text-align: center; margin-top: 50px;">
+            <h2>Transforming Innovation Management at MUST</h2>
+            <p style="font-size: 1.5em; margin-top: 40px; text-align: center;">
+                A Comprehensive Digital Ecosystem for Innovation, Startups & Green Computing
+            </p>
+            <p style="font-size: 1.2em; margin-top: 30px; text-align: center; color: #87ceeb;">
+                Presented by: CITT Team | Powered by Qbit Spark Co Limited
+            </p>
+        </div>
+    </div>
+
+    <!-- Slide 2: Problem Statement -->
+    <div class="slide">
+        <h2>The Challenge We Addressed</h2>
+        <ul>
+            <li><strong>Fragmented Innovation Management:</strong> No centralized system to track and manage innovation projects</li>
+            <li><strong>Limited Startup Support:</strong> Lack of structured platform for startup incubation and management</li>
+            <li><strong>Communication Gaps:</strong> Poor coordination between management, innovators, and stakeholders</li>
+            <li><strong>Resource Wastage:</strong> Old computers sitting unused while needing expensive server infrastructure</li>
+            <li><strong>Competition Management:</strong> No systematic way to handle innovation competitions and applications</li>
+        </ul>
+        <p style="margin-top: 40px; font-size: 1.4em; text-align: center; color: #ffd700;">
+            <strong>We needed a comprehensive solution that addresses ALL these challenges</strong>
+        </p>
+    </div>
+
+    <!-- Slide 3: Our Solution -->
+    <div class="slide">
+        <h2>Our Comprehensive Solution</h2>
+        <div class="tech-stack">
+            <div class="tech-item">
+                <h3>🚀 Startup Management</h3>
+                <p>Complete startup lifecycle management with reporting and tracking capabilities</p>
+            </div>
+            <div class="tech-item">
+                <h3>📊 Project Tracking</h3>
+                <p>Real-time innovation project monitoring and resource allocation</p>
+            </div>
+            <div class="tech-item">
+                <h3>🏆 Competition Platform</h3>
+                <p>Y Combinator-style application and selection system</p>
+            </div>
+            <div class="tech-item">
+                <h3>💬 Messaging System</h3>
+                <p>Integrated communication platform for all stakeholders</p>
+            </div>
+            <div class="tech-item">
+                <h3>📱 Mobile App Support</h3>
+                <p>Cross-platform accessibility for all users</p>
+            </div>
+            <div class="tech-item">
+                <h3>🌿 Green Computing</h3>
+                <p>Recycled hardware infrastructure reducing environmental impact</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 4: Green Computing Innovation -->
+    <div class="slide">
+        <h2>Green Computing Innovation</h2>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;">
+            <div>
+                <h3>🌱 Environmental Impact</h3>
+                <ul>
+                    <li>Recycled old computers from MUST</li>
+                    <li>Created powerful server cluster</li>
+                    <li>Reduced electronic waste</li>
+                    <li>Cost-effective infrastructure</li>
+                </ul>
+
+                <h3 style="margin-top: 30px;">⚡ Technical Setup</h3>
+                <ul>
+                    <li>Centralized server architecture</li>
+                    <li>Load balancing across multiple units</li>
+                    <li>Redundancy for reliability</li>
+                    <li>Scalable design</li>
+                </ul>
+            </div>
+            <div>
+                <h3>💼 Business Model</h3>
+                <div class="tech-item">
+                    <p><strong>Qbit Spark Co Limited</strong></p>
+                    <ul style="text-align: left; margin-top: 15px;">
+                        <li>Physical server sales</li>
+                        <li>VPS hosting services</li>
+                        <li>Web hosting solutions</li>
+                        <li>Custom server configurations</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 5: Key Features -->
+    <div class="slide">
+        <h2>Platform Features & Capabilities</h2>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px;">
+            <div>
+                <h3>🎯 Core Management Features</h3>
+                <ul>
+                    <li><span class="highlight">Innovation Project Tracking</span> - Full lifecycle management</li>
+                    <li><span class="highlight">Startup Incubation</span> - End-to-end startup support</li>
+                    <li><span class="highlight">Resource Allocation</span> - Optimal resource distribution</li>
+                    <li><span class="highlight">Progress Reporting</span> - Real-time dashboards</li>
+                </ul>
+
+                <h3 style="margin-top: 30px;">🏅 Competition Management</h3>
+                <ul>
+                    <li>Application submission system</li>
+                    <li>Evaluation and scoring</li>
+                    <li>Winner selection process</li>
+                    <li>Prize distribution tracking</li>
+                </ul>
+            </div>
+            <div>
+                <h3>📱 Communication & Collaboration</h3>
+                <ul>
+                    <li><span class="highlight">Messaging Platform</span> - Internal communication</li>
+                    <li><span class="highlight">Notification System</span> - Real-time updates</li>
+                    <li><span class="highlight">Document Sharing</span> - Collaborative workspace</li>
+                    <li><span class="highlight">Video Conferencing</span> - Virtual meetings</li>
+                </ul>
+
+                <h3 style="margin-top: 30px;">🎨 Creative Extensions</h3>
+                <ul>
+                    <li>Custom module development</li>
+                    <li>API integrations</li>
+                    <li>Third-party plugins</li>
+                    <li>Scalable architecture</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 6: Revenue Model -->
+    <div class="slide">
+        <h2>Revenue Streams & Business Impact</h2>
+        <div class="revenue-grid">
+            <div class="revenue-item">
+                <h3>🖥️ Hardware Solutions</h3>
+                <ul>
+                    <li>Physical server sales</li>
+                    <li>Custom server builds</li>
+                    <li>Hardware maintenance</li>
+                    <li>Upgrade services</li>
+                </ul>
+            </div>
+            <div class="revenue-item">
+                <h3>☁️ Hosting Services</h3>
+                <ul>
+                    <li>VPS hosting packages</li>
+                    <li>Web hosting solutions</li>
+                    <li>Database hosting</li>
+                    <li>Cloud storage</li>
+                </ul>
+            </div>
+            <div class="revenue-item">
+                <h3>💻 Software Licensing</h3>
+                <ul>
+                    <li>CITT platform licenses</li>
+                    <li>Custom development</li>
+                    <li>Support & maintenance</li>
+                    <li>Training programs</li>
+                </ul>
+            </div>
+            <div class="revenue-item">
+                <h3>🤝 Consulting Services</h3>
+                <ul>
+                    <li>Innovation strategy</li>
+                    <li>Digital transformation</li>
+                    <li>Green computing setup</li>
+                    <li>Technical consulting</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 7: Impact & Results -->
+    <div class="slide">
+        <h2>Impact & Achievements</h2>
+        <div class="impact-stats">
+            <div class="stat-card">
+                <div class="stat-number">100%</div>
+                <p>Digital Transformation</p>
+                <small>From manual to automated processes</small>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">80%</div>
+                <p>Cost Reduction</p>
+                <small>Through green computing approach</small>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">5X</div>
+                <p>Efficiency Gain</p>
+                <small>In project management processes</small>
+            </div>
+        </div>
+
+        <h3 style="margin-top: 40px;">🌟 Key Achievements</h3>
+        <ul>
+            <li><strong>Centralized Management:</strong> All innovation activities now managed from single platform</li>
+            <li><strong>Environmental Impact:</strong> Successfully recycled old hardware reducing e-waste</li>
+            <li><strong>Revenue Generation:</strong> Created sustainable business model through Qbit Spark</li>
+            <li><strong>Scalable Solution:</strong> Platform can be extended with any creative features</li>
+            <li><strong>Community Building:</strong> Connected innovators, startups, and management effectively</li>
+        </ul>
+    </div>
+
+    <!-- Slide 8: Technical Architecture -->
+    <div class="slide">
+        <h2>Technical Architecture</h2>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px;">
+            <div>
+                <h3>🏗️ System Architecture</h3>
+                <ul>
+                    <li><strong>Frontend:</strong> Responsive web application</li>
+                    <li><strong>Backend:</strong> Robust server-side processing</li>
+                    <li><strong>Database:</strong> Scalable data management</li>
+                    <li><strong>API:</strong> RESTful services</li>
+                    <li><strong>Security:</strong> Multi-layer protection</li>
+                </ul>
+
+                <h3 style="margin-top: 30px;">📊 Data Management</h3>
+                <ul>
+                    <li>Real-time analytics</li>
+                    <li>Automated reporting</li>
+                    <li>Data backup & recovery</li>
+                    <li>Performance monitoring</li>
+                </ul>
+            </div>
+            <div>
+                <h3>🌐 Infrastructure</h3>
+                <div class="tech-item">
+                    <p><strong>Green Server Cluster</strong></p>
+                    <ul style="text-align: left; margin-top: 15px;">
+                        <li>3x Recycled server units</li>
+                        <li>D-Link network switching</li>
+                        <li>Redundant power supply</li>
+                        <li>24/7 monitoring</li>
+                    </ul>
+                </div>
+
+                <h3 style="margin-top: 30px;">🔧 Extensibility</h3>
+                <ul>
+                    <li>Modular design</li>
+                    <li>Plugin architecture</li>
+                    <li>Custom integrations</li>
+                    <li>Future-proof technology</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 9: Future Roadmap -->
+    <div class="slide">
+        <h2>Future Roadmap & Next Steps</h2>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px;">
+            <div>
+                <h3>🚀 Short Term (3-6 months)</h3>
+                <ul>
+                    <li>Mobile app development</li>
+                    <li>Advanced analytics dashboard</li>
+                    <li>Integration with external APIs</li>
+                    <li>Enhanced security features</li>
+                    <li>User training programs</li>
+                </ul>
+
+                <h3 style="margin-top: 30px;">💡 Creative Extensions</h3>
+                <ul>
+                    <li>AI-powered recommendation engine</li>
+                    <li>Blockchain for transparency</li>
+                    <li>IoT device integration</li>
+                    <li>Virtual reality showcases</li>
+                </ul>
+            </div>
+            <div>
+                <h3>🎯 Long Term (6-12 months)</h3>
+                <ul>
+                    <li>Multi-campus deployment</li>
+                    <li>International partnerships</li>
+                    <li>Open source community</li>
+                    <li>Certification programs</li>
+                    <li>Research publications</li>
+                </ul>
+
+                <h3 style="margin-top: 30px;">💼 Business Expansion</h3>
+                <ul>
+                    <li>Regional market expansion</li>
+                    <li>Partnership with tech companies</li>
+                    <li>Government contracts</li>
+                    <li>Educational institutions</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 10: Call to Action -->
+    <div class="slide">
+        <h1 style="font-size: 3em;">Thank You!</h1>
+        <div style="text-align: center; margin-top: 40px;">
+            <h2>Questions & Discussion</h2>
+            <div style="margin-top: 50px;">
+                <p style="font-size: 1.4em; margin-bottom: 20px;">
+                    <strong>Ready to revolutionize innovation management at MUST?</strong>
+                </p>
+                <div class="tech-stack">
+                    <div class="tech-item">
+                        <h3>📧 Contact</h3>
+                        <p>CITT Team<br>Qbit Spark Co Limited</p>
+                    </div>
+                    <div class="tech-item">
+                        <h3>💻 Demo</h3>
+                        <p>Live system demonstration available</p>
+                    </div>
+                    <div class="tech-item">
+                        <h3>🤝 Partnership</h3>
+                        <p>Let's discuss implementation and expansion</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 11: Server Infrastructure Visual -->
+    <div class="slide">
+        <div style="display: flex; align-items: center; justify-content: center; height: 100%; text-align: center;">
+            <img src="https://fv5-4.files.fm/thumb_show.php?i=usqacjruwm&view&v=1&PHPSESSID=d0af0b1f3cd49b7ccb1f47116b2c017acfe9abc7"
+                 alt="CITT Green Computing Server Setup"
+                 style="max-width: 90%; max-height: 90%; border-radius: 20px; box-shadow: 0 25px 50px rgba(0,0,0,0.5); border: 3px solid rgba(255,255,255,0.3);">
+        </div>
+    </div>
+</div>
+
+<div class="slide-counter">
+    <span id="current-slide">1</span> / <span id="total-slides">11</span>
+</div>
+
+<div class="navigation">
+    <button class="nav-btn" onclick="previousSlide()">← Previous</button>
+    <button class="nav-btn" onclick="nextSlide()">Next →</button>
+    <button class="nav-btn" onclick="toggleFullscreen()">Fullscreen</button>
+</div>
+
+<script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+
+    document.getElementById('total-slides').textContent = totalSlides;
+
+    function showSlide(n) {
+        slides[currentSlide].classList.remove('active');
+        currentSlide = (n + totalSlides) % totalSlides;
+        slides[currentSlide].classList.add('active');
+        document.getElementById('current-slide').textContent = currentSlide + 1;
+    }
+
+    function nextSlide() {
+        showSlide(currentSlide + 1);
+    }
+
+    function previousSlide() {
+        showSlide(currentSlide - 1);
+    }
+
+    function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen();
+        } else {
+            document.exitFullscreen();
+        }
+    }
+
+    // Keyboard navigation
+    document.addEventListener('keydown', function(e) {
+        switch(e.key) {
+            case 'ArrowRight':
+            case ' ':
+                nextSlide();
+                break;
+            case 'ArrowLeft':
+                previousSlide();
+                break;
+            case 'f':
+            case 'F':
+                toggleFullscreen();
+                break;
+            case 'Escape':
+                if (document.fullscreenElement) {
+                    document.exitFullscreen();
+                }
+                break;
+        }
+    });
+
+    // Auto-advance slides every 30 seconds (optional - remove if not needed)
+    // setInterval(nextSlide, 30000);
+</script>
+</body>
+</html>
